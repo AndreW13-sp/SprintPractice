@@ -1,0 +1,41 @@
+<!-- login.component.html -->
+<div class="login-container">
+    <h2 align="center">EasyGo - AMS</h2>
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+    
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+      <label for="userid">Customer UserID :</label>
+      <div class="input-box">
+        <i class='bx bxs-user'></i>
+        <input
+          type="text"
+          id="userid"
+          name="userid"
+          [(ngModel)]="userId"
+          placeholder="Enter your Customer ID"
+          required
+        />
+      </div>
+      
+      <label for="password">Customer Password :</label>
+      <div class="input-box">
+        <i class='bx bx-lock'></i>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Enter your Password"
+          required
+        />
+      </div>
+      
+      <button type="submit" [disabled]="!loginForm.valid">Login</button>
+    </form>
+  
+    <p  class="register-btn" align="center">New User? <a class="justcolor"   routerLink="/register">Register</a></p>
+    <a  class="backToLogin" routerLink="/landing-page">&larr; Go back to landing page</a>
+  </div>
+  

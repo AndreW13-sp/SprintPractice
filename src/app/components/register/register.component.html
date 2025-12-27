@@ -1,0 +1,47 @@
+<div class="form-container">
+    <form (ngSubmit)="onRegister()">
+      <h2>Registration Form</h2>
+      <hr />
+      <label for="first-name">First Name<span>*</span></label>
+      <input type="text" [(ngModel)]="firstName" name="firstName" required />
+  
+      <label for="last-name">Last Name<span>*</span></label>
+      <input type="text" [(ngModel)]="lastName" name="lastName" required />
+  
+      <label for="dob">DOB<span>*</span></label>
+      <input type="date" [(ngModel)]="dob" name="dob" required />
+  
+      <label for="email">Email ID<span>*</span></label>
+      <input type="email" [(ngModel)]="email" name="email" required />
+  
+      <label for="address">Address<span>*</span></label>
+      <input type="text" [(ngModel)]="address" name="address" required />
+  
+      <label for="contact">Contact<span>*</span></label>
+      <input
+        type="text"
+        [(ngModel)]="contact"
+        name="contact"
+        pattern="\d{10}"
+        maxlength="10"
+        required
+      />
+  
+      <p id="error-message" style="color: red; margin-top: -0.4rem;">{{ errorMessage }}</p>
+      <button type="submit" class="register-btn">Register</button>
+      <button type="reset" class="reset-btn">Reset</button>
+    </form>
+    <a class="backToLogin" href="/landing-page">&larr; Go back</a>
+  </div>
+  
+  <!-- Acknowledgment Modal -->
+  <div id="acknowledgment-modal" class="modal" style="display: none">
+    <div class="modal-content">
+      <h2 style="color: green">Passenger Registration Successful</h2>
+      <p>Passenger ID: <span id="modal-passenger-id"></span></p>
+      <p>Password: <span id="modal-password"></span></p>
+      <a href="/login">Go to Login</a>
+      <button (click)="closeModal()">Close</button>
+    </div>
+  </div>
+  

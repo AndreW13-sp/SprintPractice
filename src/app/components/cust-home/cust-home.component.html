@@ -1,0 +1,100 @@
+<div class="cust-home-container container ">
+    <!-- Sidebar Section -->
+    <div class="sidebar">
+        <div class="profile-section">
+          <img class="profile-img" src="https://tse1.mm.bing.net/th?id=OIP.q2YsgHsjuMWvKbVbnp-aJwHaHa&pid=Api&P=0&h=220" alt="Profile Image" />
+          <h3>Welcome, {{ username }}!</h3>
+        </div>
+        <div class="sidebar-nav">
+          <button class="btn btn-secondary"><i class="fas fa-user"></i> View Profile</button>
+          <button class="btn btn-warning"><i class="fas fa-edit"></i> Edit Profile</button>
+          <button class="btn btn-info"><i class="fas fa-bookmark"></i> Bookings</button>
+          <button class="btn btn-danger" (click)="logout()">
+            <i class="fas fa-sign-out-alt"></i> Log Out
+          </button>
+        </div>
+      </div>
+
+    <!-- Main Content Section -->
+    <div class="main-content">
+      <!-- Flight Search Form -->
+      <div class="search-container">
+        <h3>Find Your Flight</h3>
+        <form id="searchForm" (ngSubmit)="searchFlights($event)">
+          <div class="form-group">
+            <label for="from">From</label>
+            <select id="from" name="from" [(ngModel)]="flightOrigin" required>
+              <option value="" disabled selected>Select Origin</option>
+              <option *ngFor="let origin of origins" [value]="origin">{{ origin }}</option>
+            </select>
+          </div>
+  
+          <div class="form-group">
+            <label for="to">To</label>
+            <select id="to" name="to" [(ngModel)]="flightDestination" required>
+              <option value="" disabled selected>Select Destination</option>
+              <option *ngFor="let destination of destinations" [value]="destination">{{ destination }}</option>
+            </select>
+          </div>
+  
+          <div class="form-group">
+            <label for="departure-date">Departure Date</label>
+            <input type="date" id="departure-date" name="departure-date" [(ngModel)]="flightDepartureDate" required />
+          </div>
+  
+          <div class="form-group">
+            <label for="travellers">No of Travellers</label>
+            <input type="number" id="travellers" name="travellers" [(ngModel)]="travellers" min="1" value="1" />
+          </div>
+  
+          <div class="form-group">
+            <label for="class">Class</label>
+            <select id="class" name="class" [(ngModel)]="classType">
+              <option value="economy">Economy</option>
+              <option value="business">Business</option>
+            </select>
+          </div>
+  
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+      </div>
+  
+      <!-- Flight Results Section -->
+      <div class="flight-results" id="flightResults">
+        <p *ngIf="flightMessage" class="message">{{ flightMessage }}</p>
+        <div *ngFor="let flight of matchingFlights" class="flight">
+          <div class="flight-details">
+            <strong>Carrier:</strong> {{ flight.carrierName }}<br>
+            <strong>From:</strong> {{ flight.origin }} <strong>To:</strong> {{ flight.destination }}<br>
+            <strong>Departure:</strong> {{ flight.departureDate }} {{ flight.departureTime }}<br>
+            <strong>Fare:</strong> ${{ flight.fare }}<br>
+            <strong>Seats Available:</strong> Business: {{ flight.businessClassSeats }}, Economy: {{ flight.economyClassSeats }}
+          </div>
+          <button
+            class="btn btn-success"
+            *ngIf="flight.businessClassSeats > 0 || flight.economyClassSeats > 0"
+            (click)="bookFlight(flight)"
+          >
+            Book Flight
+          </button>
+        </div>
+      </div>
+  
+      <!-- Booking List -->
+      <div class="booking-list">
+        <h3>Your Bookings</h3>
+        <div *ngIf="bookings.length === 0">No bookings found.</div>
+        <div *ngFor="let booking of bookings" class="booking">
+          <div class="booking-details">
+            <strong>Carrier:</strong> {{ booking.carrierName }}<br>
+            <strong>From:</strong> {{ booking.origin }} <strong>To:</strong> {{ booking.destination }}<br>
+            <strong>Departure:</strong> {{ booking.departureDate }} {{ booking.departureTime }}<br>
+            <strong>Fare:</strong> ${{ booking.fare }}<br>
+            <strong>Class:</strong> {{ booking.classType }}
+          </div>
+          <button class="btn btn-danger" (click)="cancelBooking(booking)">Remove Booking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  

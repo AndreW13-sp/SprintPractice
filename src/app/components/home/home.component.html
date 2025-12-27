@@ -1,0 +1,164 @@
+<div class="container">
+
+  <nav class="navbar">
+    <div class="navbar-logo">Flight Admin</div>
+
+    <ul class="navbar-nav">
+      <li>Home</li>
+      <li>Manage Carriers</li>
+      <li>Flights</li>
+      <li>Bookings</li>
+      <!-- Logout button with (click) event binding to trigger logout() -->
+      <li class="my"><a href="#" (click)="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+    
+
+  </nav>
+
+    <!-- Add Carrier Form -->
+    <div *ngIf="!isAddingFlight && !selectedCarrier" class="form-container">
+      <h2>Add Carrier Details</h2>
+      <form (ngSubmit)="addCarrier()">
+        <label for="carrierName">Carrier Name</label>
+        <input type="text" id="carrierName" [(ngModel)]="carrierName" name="carrierName" maxlength="50" required />
+  
+        <label>Discount Percentage : </label> <br>
+       
+
+        <label for="30DaysAdvanceBooking">30 Days Advance Booking</label>
+        <input type="number" id="30DaysAdvanceBooking" [(ngModel)]="discounts['30DaysAdvanceBooking']" name="30DaysAdvanceBooking" required />
+  
+        <label for="60DaysAdvanceBooking">60 Days Advance Booking</label>
+        <input type="number" id="60DaysAdvanceBooking" [(ngModel)]="discounts['60DaysAdvanceBooking']" name="60DaysAdvanceBooking" required />
+  
+        <label for="90DaysAdvanceBooking">90 Days Advance Booking</label>
+        <input type="number" id="90DaysAdvanceBooking" [(ngModel)]="discounts['90DaysAdvanceBooking']" name="90DaysAdvanceBooking" required />
+  
+        <label for="bulkBooking">Bulk Booking</label>
+        <input type="number" id="bulkBooking" [(ngModel)]="discounts['bulkBooking']" name="bulkBooking" required />
+  
+        <label>Refund Percentage</label>
+        <hr />
+  
+        <label for="2DaysBeforeTravelDate">2 Days Before Travel Date</label>
+        <input type="number" id="2DaysBeforeTravelDate" [(ngModel)]="refunds['2DaysBeforeTravelDate']" name="2DaysBeforeTravelDate" required />
+  
+        <label for="10DaysBeforeTravelDate">10 Days Before Travel Date</label>
+        <input type="number" id="10DaysBeforeTravelDate" [(ngModel)]="refunds['10DaysBeforeTravelDate']" name="10DaysBeforeTravelDate" required />
+  
+        <label for="20DaysOrMoreBeforeTravelDate">20 Days Or More Before Travel Date</label>
+        <input type="number" id="20DaysOrMoreBeforeTravelDate" [(ngModel)]="refunds['20DaysOrMoreBeforeTravelDate']" name="20DaysOrMoreBeforeTravelDate" required />
+  
+        <button type="submit">Add Carrier</button>
+        <div *ngIf="carrierMessage" class="message">{{ carrierMessage }}</div>
+      </form>
+    </div>
+  
+    <!-- Carrier List -->
+    <div *ngIf="carriers.length > 0 && !isAddingFlight" class="carrier-list">
+      <h2>Carrier List</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Carrier</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let carrier of carriers">
+            <td>{{ carrier.name }}</td>
+            <td>
+              <button (click)="addFlight(carrier)">Add Flight</button>
+              <button (click)="deleteCarrier(carrier)">Delete Carrier</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <!-- Add Flight Form -->
+    <div *ngIf="isAddingFlight && selectedCarrier" class="form-container">
+      <h2>Add Flight Details for {{ selectedCarrier.name }}</h2>
+      <form (ngSubmit)="saveFlight()">
+        <label for="flightOrigin">Origin</label>
+        <select id="flightOrigin" [(ngModel)]="flightOrigin" name="flightOrigin" required>
+          <option value="">Select</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bangalore">Bangalore</option>
+        </select>
+  
+        <label for="flightDestination">Destination</label>
+        <select id="flightDestination" [(ngModel)]="flightDestination" name="flightDestination" required>
+          <option value="">Select</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bangalore">Bangalore</option>
+        </select>
+  
+        <label for="departure-date">Departure Date</label>
+        <input type="date" id="departure-date" [(ngModel)]="flightDepartureDate" name="departure-date" required />
+  
+        <label for="airFare">Air Fare</label>
+        <input type="number" id="airFare" [(ngModel)]="flightFare" name="airFare" required />
+  
+        <label for="seatCapacityBusinessClass">Business Class Seat Capacity</label>
+        <input type="number" id="seatCapacityBusinessClass" [(ngModel)]="seatCapacityBusinessClass" name="seatCapacityBusinessClass" required />
+  
+        <label for="seatCapacityEconomyClass">Economy Class Seat Capacity</label>
+        <input type="number" id="seatCapacityEconomyClass" [(ngModel)]="seatCapacityEconomyClass" name="seatCapacityEconomyClass" required />
+  
+        <label for="departureTime">Departure Time</label>
+        <input type="time" id="departureTime" [(ngModel)]="flightDepartureTime" name="departureTime" required />
+  
+        <label for="arrivalTime">Arrival Time</label>
+        <input type="time" id="arrivalTime" [(ngModel)]="flightArrivalTime" name="arrivalTime" required />
+  
+        <button type="submit">Add Flight</button>
+        <div *ngIf="flightMessage" class="message">{{ flightMessage }}</div>
+      </form>
+    </div>
+  
+    <!-- Show All Flights Button -->
+    <button (click)="toggleFlightList()" class="show-flights-btn">
+      {{ showAllFlights ? 'Hide Flights' : 'Show List of All Flights' }}
+    </button>
+  
+    <!-- Flight List -->
+    <div *ngIf="showAllFlights && flights.length > 0" class="flight-list">
+      <h2>All Flights</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Carrier</th>
+            <th>Origin</th>
+            <th>Destination</th>
+            <th>Fare</th>
+            <th>Departure Date</th>
+            <th>Departure Time</th>
+            <th>Arrival Time</th>
+            <th>Business Seats</th>
+            <th>Economy Seats</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let flight of flights">
+            <td>{{ flight.carrierName }}</td>
+            <td>{{ flight.origin }}</td>
+            <td>{{ flight.destination }}</td>
+            <td>{{ flight.fare }}</td>
+            <td>{{ flight.departureDate }}</td>
+            <td>{{ flight.departureTime }}</td>
+            <td>{{ flight.arrivalTime }}</td>
+            <td>{{ flight.businessClassSeats }}</td>
+            <td>{{ flight.economyClassSeats }}</td>
+            <td>
+              <button (click)="deleteFlight(flight)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
